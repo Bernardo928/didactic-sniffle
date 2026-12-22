@@ -7,6 +7,7 @@
 - [x] Modo de depuração e os comandos `dev`, `check`, `shot` e `bot`
 - [x] Android: retrato, tela cheia, tela ligada na corrida, botão voltar
 - [x] Workflow e script da chave
+- [x] `assembleRelease` compilado na nuvem com chave descartável: dois APKs de 1,3 MB, mesmo certificado, `versionCode` 1 e 2
 - [ ] Usuário roda `scripts/criar-keystore.sh` no próprio computador
 - [ ] Tag `fase-0` e APK na Release
 - [ ] Portão: o APK abre no celular, e uma segunda versão instala por cima
@@ -26,3 +27,9 @@
 - A simulação só corre e troca de pista. Pulo, rolamento, skate e colisão entram nas próximas fases.
 - `npm audit` acusa `plist`, usado pelo `@capacitor/cli` só para iOS. Não vai no APK.
 - O ícone e a tela de abertura são os padrões do Capacitor até a Fase 4.
+- Nada foi testado em um aparelho Android. Tela cheia, tela ligada e gesto de voltar só têm prova de compilação.
+- O Maven Central pode responder 429 no ambiente de nuvem. O espelho `maven-central.storage-download.googleapis.com/maven2` funciona, por um init script fora do repositório.
+
+## Para o agente `mundo`, na Fase 1
+
+- Com a tela em pé, 62° de campo de visão vertical dá só cerca de 30° na horizontal. Com a câmera a 7,5 m, as pistas laterais já saem cortadas ao lado do jogador. Resolva com distância ou com o acompanhamento lateral da câmera, e confira nos prints.
