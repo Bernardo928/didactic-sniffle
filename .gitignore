@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.shots/
+.claude/worktrees/
+.claude/settings.local.json
+*.p12
+*.jks
+*.keystore
+*.senha
+*.apk
+.DS_Store
