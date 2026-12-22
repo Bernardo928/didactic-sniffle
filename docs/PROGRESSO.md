@@ -19,6 +19,8 @@
 - **`appCategory="game"`:** o Android 16 ou mais novo ignora a trava de retrato em telas grandes, exceto em jogos.
 - **`scripts/criar-keystore.sh`:** se o envio dos secrets falhar, rodar de novo reenvia a mesma chave. A versão do PROMPT.md travava nesse caso.
 - **Gesto longo:** vale uma troca de pista só. Uma direção nova no mesmo toque dispara outra ação.
+- **Dois polegares:** o dedo mais recente assume o gesto, sem esperar o primeiro soltar.
+- **Versão e aberturas na tela:** provam no celular que a atualização instalou por cima sem apagar os dados. Saem na Fase 1.
 - **Playwright fixado em 1.63.0:** é a versão que combina com o Chromium do ambiente de nuvem.
 
 ## Limites conhecidos

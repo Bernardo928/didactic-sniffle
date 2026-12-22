@@ -57,6 +57,11 @@ sim.reset({
 });
 showMessage('Correr');
 
+// Prova do portão da Fase 0: a versão muda, e o contador só continua se a atualização preservar os dados.
+const opens = Number(localStorage.getItem('fase0.aberturas') ?? 0) + 1;
+localStorage.setItem('fase0.aberturas', String(opens));
+document.querySelector<HTMLElement>('#version')!.textContent = `${__VERSION__} · aberturas: ${opens}`;
+
 for (const system of systems) await system.init();
 
 message.addEventListener('click', () => (paused ? setPaused(false) : startRun()));

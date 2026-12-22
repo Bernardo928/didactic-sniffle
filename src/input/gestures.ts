@@ -19,7 +19,7 @@ export function createSwipeReader(emit: (action: InputAction) => void): SwipeRea
 
   return {
     down(id, x, y) {
-      if (finger !== null) return;
+      // O dedo mais recente assume: quem joga com dois polegares não perde comando.
       finger = id;
       originX = x;
       originY = y;

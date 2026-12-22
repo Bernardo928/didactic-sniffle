@@ -51,14 +51,17 @@ test('um toque encadeia gestos', () => {
   expect(swipe([100, 100], [200, 100], [170, 100])).toEqual(['right', 'left']);
 });
 
-test('um segundo dedo não interfere', () => {
+test('o segundo dedo assume sem esperar o primeiro soltar', () => {
   const actions: InputAction[] = [];
   const reader = createSwipeReader((action) => actions.push(action));
   reader.down(1, 100, 100);
-  reader.down(2, 300, 300);
-  reader.move(2, 300, 400);
   reader.move(1, 140, 100);
-  expect(actions).toEqual(['right']);
+  reader.down(2, 300, 300);
+  reader.move(2, 300, 260);
+  reader.move(1, 100, 100);
+  reader.up(1);
+  reader.move(2, 260, 260);
+  expect(actions).toEqual(['right', 'jump', 'left']);
 });
 
 test('depois de soltar, mover não dispara', () => {
